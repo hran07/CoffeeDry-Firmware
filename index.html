@@ -17,7 +17,7 @@ a{color:#16654d}#download{display:block;background:#593423;color:white;text-deco
 <strong id="status" role="status">Mencari aplikasi terbaru…</strong>
 <a id="download" hidden>Unduh CoffeeDry</a>
 <p>Setelah unduhan selesai, buka <b>CoffeeDry.apk</b> dan ikuti petunjuk Android. Buka aplikasi, pilih <b>Tambah mesin</b>, lalu ikuti petunjuk pemasangan.</p>
-<small>PIN Bluetooth hanya dimasukkan saat memasangkan mesin. Halaman ini tidak meminta PIN atau kata sandi.</small>
+<small>Simpan PIN Bluetooth untuk memasangkan mesin. Kamu tidak perlu memasukkan PIN di halaman ini.</small>
 <noscript><p>Aktifkan JavaScript untuk mencari versi terbaru.</p></noscript>
 </main>
 <script>
@@ -44,13 +44,13 @@ async function findApk(){
  }
  if(!link)throw Error('unavailable');
  statusText.textContent='Jika unduhan belum mulai, ketuk tombol di bawah.';
- button.textContent='Unduh CoffeeDry · Build '+best;
+ button.textContent='Unduh CoffeeDry';
  button.href=link;button.hidden=false;
  location.replace(link);
 }
 findApk().catch(()=>{
- statusText.textContent='Versi terbaru belum bisa diperiksa. Coba lagi atau pilih Build 15 dan periksa pembaruan di aplikasi.';
- button.textContent='Unduh versi cadangan · Build 15';
+ statusText.textContent='Belum bisa memeriksa pembaruan. Gunakan unduhan cadangan, lalu periksa pembaruan di aplikasi.';
+ button.textContent='Unduh CoffeeDry';
  button.href='https://github.com/'+repo+'/releases/download/android-15/CoffeeDry.apk';
  button.hidden=false;
 });
